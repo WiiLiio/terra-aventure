@@ -5,30 +5,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Notre Terra Aventure</title>
 <style>
-:root{--gold:#e8c97a;--green:#7ee3a5;--blue:#7acdf0;--red:#ff9b9b;--muted:#c3cec8}
+:root{--gold:#f2c879;--green:#e9a8b8;--blue:#e8b8c8;--red:#ff9fae;--muted:#ddcbd0}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;min-height:100vh;color:#fff;
+  position:relative;overflow-x:hidden;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
   background:
-    radial-gradient(circle at 15% 15%,rgba(49,155,126,.20),transparent 28%),
-    radial-gradient(circle at 85% 10%,rgba(72,129,190,.18),transparent 25%),
-    radial-gradient(circle at 50% 100%,rgba(220,179,91,.14),transparent 34%),
-    linear-gradient(160deg,#04110e,#0b1d18 42%,#10251f 72%,#08130f);
+    radial-gradient(circle at 12% 8%,rgba(255,148,178,.30),transparent 30%),
+    radial-gradient(circle at 88% 18%,rgba(242,200,121,.23),transparent 27%),
+    radial-gradient(circle at 50% 100%,rgba(173,67,102,.27),transparent 38%),
+    linear-gradient(160deg,#180b13,#32121f 42%,#26111d 72%,#10070d);
 }
-.wrap{width:min(100%,620px);margin:auto;padding:18px 14px 55px}
-.card{min-height:88vh;padding:25px 22px;border-radius:30px;background:linear-gradient(145deg,rgba(11,27,23,.92),rgba(7,20,17,.84));border:1px solid rgba(255,255,255,.10);box-shadow:0 30px 80px rgba(0,0,0,.42)}
+body::before{
+  content:"";position:fixed;inset:-35%;z-index:0;pointer-events:none;
+  background:
+    conic-gradient(from 210deg at 50% 50%,transparent 0 22%,rgba(232,201,122,.10) 27%,transparent 35% 56%,rgba(122,205,240,.09) 62%,transparent 70% 100%),
+    radial-gradient(ellipse at 25% 35%,rgba(255,143,177,.22),transparent 22%),
+    radial-gradient(ellipse at 78% 62%,rgba(242,200,121,.17),transparent 20%);
+  filter:blur(30px);animation:ambientDrift 18s ease-in-out infinite alternate;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(to bottom,transparent,black 18%,black 82%,transparent);
+}
+@keyframes ambientDrift{
+  from{transform:rotate(-5deg) scale(.96) translate3d(-2%,1%,0)}
+  to{transform:rotate(5deg) scale(1.04) translate3d(2%,-1%,0)}
+}
+.wrap{width:min(100%,620px);margin:auto;padding:18px 14px 55px;position:relative;z-index:1}
+.card{min-height:88vh;padding:25px 22px;border-radius:30px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(48,18,31,.93),rgba(24,10,18,.88));border:1px solid rgba(255,224,213,.15);box-shadow:0 30px 80px rgba(0,0,0,.52),0 0 55px rgba(255,143,177,.13)}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,232,220,.10),transparent 18% 75%,rgba(242,200,121,.08));opacity:.8}
+.card>*{position:relative}
 section{display:none}
 section:target{display:block}
 #home{display:block}
-body:has(section:target) #home{display:none}
+body:has(section:target:not(#home)) #home{display:none}
 .badge{display:inline-flex;padding:7px 11px;border-radius:999px;border:1px solid rgba(232,201,122,.26);color:var(--gold);background:rgba(232,201,122,.08);font-size:12px;font-weight:900;text-transform:uppercase}
 h1{font-size:35px;line-height:1.04}h2{font-size:28px}p{font-size:17px;line-height:1.58;color:var(--muted)}
 .btn,.choice{display:block;width:100%;text-decoration:none;text-align:center;padding:15px 17px;border-radius:16px;margin-top:11px;font-size:16px;font-weight:900}
-.btn{background:linear-gradient(135deg,#e8c97a,#a6e7c7);color:#10201a;border:0}
-.secondary{background:#19322b;color:#fff;border:1px solid rgba(255,255,255,.08)}
-.choice{background:#152c26;color:#fff;border:1px solid rgba(255,255,255,.08)}
+.btn{background:linear-gradient(135deg,#f2c879,#efa5b8);color:#32121f;border:0}
+.secondary{background:#4a1d32;color:#fff;border:1px solid rgba(255,224,213,.12)}
+.choice{background:#351626;color:#fff;border:1px solid rgba(255,224,213,.12)}
 .panel{padding:17px;border-radius:18px;margin:15px 0;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
 .note{padding:14px;border-radius:16px;background:rgba(122,205,240,.07);border:1px dashed rgba(122,205,240,.30);color:#d9eff7;font-size:14px;line-height:1.5}
 .photo img{width:100%;height:290px;object-fit:cover;border-radius:22px;margin:16px 0}
@@ -122,6 +142,7 @@ h1{font-size:35px;line-height:1.04}h2{font-size:28px}p{font-size:17px;line-heigh
   </div>
   <button class="choice" onclick="toggleHint()">Je ne trouve pas / ça ne marche pas</button>
   <div id="hintBox" class="note hidden"></div>
+  <a class="choice" href="#gpsStart">Retour</a>
 </section>
 
 <section id="gpsQ">
@@ -212,55 +233,78 @@ const stages=[
     hint:"Troisième lieu : notre maison. Le dernier point t’attend devant chez nous."
   }
 ];
-let current=0,watchId=null,lastPos=null,heading=0;
+let current=0,watchId=null,lastPos=null,bestDistance=Infinity,arrivalScheduled=false,heading=0,orientationEventName=null,orientationReady=false,orientationStatusMessage="Orientation en attente…",photoObjectUrl=null,photoRequestId=0;
 
 function showSection(id){ location.hash=id; }
 
-async function startGPS(){
-  current = 0;
-  showSection("gpsGame");
-  updateStageUI();
-
-  // Ask for compass permission from the direct user tap when iOS requires it.
-  try{
+function startGPS(){
+  current=0; lastPos=null;
+  showSection("gpsGame"); updateStageUI(); stopOrientation();
+  // Demander la boussole pendant le clic, sans attendre sa réponse.
+  try {
     if(typeof DeviceOrientationEvent !== "undefined"){
       if(typeof DeviceOrientationEvent.requestPermission === "function"){
-        const result = await DeviceOrientationEvent.requestPermission();
-        if(result === "granted"){
-          window.addEventListener("deviceorientation", handleOrientation, true);
-        }
-      }else{
-        window.addEventListener("deviceorientation", handleOrientation, true);
-      }
+        DeviceOrientationEvent.requestPermission().then(result=>{
+          if(result === "granted") startOrientation();
+          else setOrientationStatus("Boussole refusée : la distance reste disponible.");
+        }).catch(()=>setOrientationStatus("Boussole indisponible : la distance reste disponible."));
+      } else startOrientation();
     }
-  }catch(e){
-    // GPS still works even if compass permission is unavailable.
+  } catch(e){setOrientationStatus("Boussole indisponible.");}
+  if(!window.isSecureContext || !navigator.geolocation){
+    document.getElementById("gpsStatus").textContent="Ouvre le site HTTPS dans Safari ou Chrome pour utiliser le GPS.";
+    return;
   }
+  if(watchId!==null) navigator.geolocation.clearWatch(watchId);
+  watchId=navigator.geolocation.watchPosition(updatePos,gpsError,{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+}
 
-  if(!navigator.geolocation){
-    const status = document.getElementById("gpsStatus");
-    if(status) status.textContent = "GPS indisponible sur cet appareil.";
+function startOrientation(){
+  orientationReady=false;
+  orientationEventName="ondeviceorientationabsolute" in window ? "deviceorientationabsolute" : "deviceorientation";
+  window.addEventListener(orientationEventName, handleOrientation, true);
+  setOrientationStatus("Orientation en attente…");
+}
+
+function stopOrientation(){
+  if(orientationEventName){
+    window.removeEventListener(orientationEventName, handleOrientation, true);
+    orientationEventName=null;
+  }
+  orientationReady=false;
+}
+
+function setOrientationStatus(message){
+  orientationStatusMessage=message;
+  const status=document.getElementById("headingText");
+  if(status) status.textContent=message;
+}
+
+function handleOrientation(event){
+  let nextHeading;
+
+  if(typeof event.webkitCompassHeading === "number" && event.webkitCompassAccuracy !== -1){
+    nextHeading=event.webkitCompassHeading;
+  }else if(typeof event.alpha === "number"){
+    nextHeading=360-event.alpha;
+    const screenAngle=screen.orientation && typeof screen.orientation.angle === "number"
+      ? screen.orientation.angle
+      : (typeof window.orientation === "number" ? window.orientation : 0);
+    nextHeading+=screenAngle;
+  }else{
     return;
   }
 
-  if(watchId !== null){
-    navigator.geolocation.clearWatch(watchId);
-  }
-
-  watchId = navigator.geolocation.watchPosition(
-    updatePos,
-    gpsError,
-    {
-      enableHighAccuracy:true,
-      maximumAge:1500,
-      timeout:15000
-    }
-  );
+  heading=(nextHeading+360)%360;
+  orientationReady=true;
+  updateCompass();
 }
 
 function updateStageUI(){
   stepBadge.textContent=`Étape ${current+1} sur 3`;
   travelTitle.textContent=current===0?"Trouve le premier lieu":"Le prochain lieu t’attend";
+  bestDistance=Infinity;
+  arrivalScheduled=false;
   distance.textContent="— m";
   gpsStatus.textContent="Recherche de ta position…";
   accuracy.textContent="";
@@ -274,7 +318,7 @@ function gpsError(err){
   if(!status) return;
 
   if(err && err.code === 1){
-    status.textContent = "Localisation refusée. Autorise la position dans les réglages du navigateur.";
+    status.textContent = "Localisation refusée. Sur iPhone, vérifie Réglages > Confidentialité et sécurité > Service de localisation > Sites web Safari, puis recharge la page.";
   }else if(err && err.code === 2){
     status.textContent = "Position indisponible pour le moment.";
   }else if(err && err.code === 3){
@@ -285,23 +329,35 @@ function gpsError(err){
 }
 
 function updatePos(pos){
+  if(location.hash!=="#gpsGame" || current>=stages.length)return;
+  const accuracyValue=Number(pos.coords.accuracy);
   lastPos={lat:pos.coords.latitude,lon:pos.coords.longitude};
   const s=stages[current];
   const d=dist(lastPos.lat,lastPos.lon,s.lat,s.lon);
   distance.textContent=Math.round(d)+" m";
-  accuracy.textContent="Précision GPS : ±"+Math.round(pos.coords.accuracy)+" m";
-  gpsStatus.textContent=d<=25?"Tu es arrivée au bon endroit.":d<=100?"Tu es tout près.":"Continue à te rapprocher.";
+  accuracy.textContent="Précision GPS : ±"+Math.round(accuracyValue)+" m";
   updateCompass();
-  if(d<=25) setTimeout(openQuestion,500);
+  if(!Number.isFinite(accuracyValue) || accuracyValue>80){
+    gpsStatus.textContent="Position approximative. Reste dehors quelques instants pour améliorer le GPS.";
+    return;
+  }
+  gpsStatus.textContent=d<=s.radius?"Tu es arrivée au bon endroit.":d<=100?"Tu es tout près.":"Continue à te rapprocher.";
+  if(d<=s.radius && !arrivalScheduled){
+    arrivalScheduled=true;
+    const stage=current;
+    setTimeout(()=>{if(location.hash==="#gpsGame" && current===stage)openQuestion();},500);
+  }
 }
 
 function updateCompass(){
-  if(!lastPos)return;
+  if(!lastPos || current>=stages.length)return;
   const s=stages[current];
   const b=bearing(lastPos.lat,lastPos.lon,s.lat,s.lon);
   const rel=(b-heading+360)%360;
   needle.style.transform=`rotate(${rel}deg)`;
-  headingText.textContent=`Direction : ${cardinal(b)} · ${Math.round(b)}°`;
+  headingText.textContent=orientationReady
+    ? `Direction : ${cardinal(b)} · ${Math.round(b)}°`
+    : orientationStatusMessage;
 }
 function bearing(a,b,c,d){const r=x=>x*Math.PI/180,g=x=>x*180/Math.PI,p1=r(a),p2=r(c),dl=r(d-b),y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return(g(Math.atan2(y,x))+360)%360}
 function cardinal(b){return ["N","NE","E","SE","S","SO","O","NO"][Math.round(b/45)%8]}
@@ -316,12 +372,44 @@ function openQuestion(){
   const s=stages[current];
   showSection("gpsQ");
   qBadge.textContent=`Énigme ${current+1}`;
-  qPhoto.src=s.photo;qTitle.textContent=s.title;qText.textContent=s.text;qMsg.textContent="";
+  qPhoto.removeAttribute("src");qPhoto.alt=s.name;qTitle.textContent=s.title;qText.textContent=s.text;qMsg.textContent="";
+  loadPhoto(s.photo,++photoRequestId);
   qChoices.innerHTML="";
   s.choices.forEach(v=>{
     const b=document.createElement("button");b.className="choice";b.textContent=v;
     b.onclick=()=>answer(v);qChoices.appendChild(b);
   });
+}
+
+async function loadPhoto(dataUrl,requestId){
+  const sourceUrl=dataUrlToObjectUrl(dataUrl);
+  try{
+    const image=new Image();
+    image.src=sourceUrl;
+    await image.decode();
+    const scale=Math.min(1,1200/Math.max(image.naturalWidth,image.naturalHeight));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+    canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+    canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);
+    const resizedBlob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.82));
+    if(requestId!==photoRequestId || !resizedBlob)return;
+    if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);
+    photoObjectUrl=URL.createObjectURL(resizedBlob);
+    qPhoto.src=photoObjectUrl;
+  }catch(e){
+    if(requestId===photoRequestId)qPhoto.src=sourceUrl;
+    return;
+  }
+  URL.revokeObjectURL(sourceUrl);
+}
+
+function dataUrlToObjectUrl(dataUrl){
+  const parts=dataUrl.split(",");
+  const binary=atob(parts[1]);
+  const bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes],{type:"image/jpeg"}));
 }
 
 function answer(v){
@@ -338,6 +426,7 @@ function nextGPS(){
   current++;
   if(current>=3){
     if(watchId!==null)navigator.geolocation.clearWatch(watchId);
+    stopOrientation();
     showSection("final");
   }else updateStageUI();
 }
